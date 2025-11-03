@@ -1,0 +1,9 @@
+[build]
+  command = 'npm run build'
+  publish = 'dist'
+
+[[redirects]]
+  from = "/anansiai/*"
+  to = "http://13.61.176.255/anansiai/:splat"
+  status = 200
+  force = true

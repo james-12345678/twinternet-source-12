@@ -1,0 +1,679 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Anansi AI Logo-Inspired Color System
+   * Teal and Blue gradients matching the connected rings logo
+   */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 39% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 39% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 39% 8%;
+
+    --primary: 174 100% 42%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 220 39% 8%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 220 20% 30%;
+
+    --accent: 200 100% 85%;
+    --accent-foreground: 220 39% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 174 100% 42%;
+
+    --radius: 0.75rem;
+
+    /* Anansi AI Logo Colors - Enhanced Teal & Blue */
+    --logo-teal: 174 100% 45%;
+    --logo-blue: 214 100% 55%;
+    --gradient-start: 174 100% 45%;
+    --gradient-end: 214 100% 55%;
+    --neural-blue: 214 100% 55%;
+    --electric-teal: 174 100% 45%;
+    --cyber-blue: 207 95% 58%;
+    --ai-accent: 184 100% 42%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 100% 27%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 240 5.9% 90%;
+    --sidebar-ring: 240 100% 27%;
+  }
+
+  .dark {
+    --background: 210 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 20% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 20% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 174 100% 50%;
+    --primary-foreground: 210 20% 8%;
+
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 15% 15%;
+    --muted-foreground: 210 10% 55%;
+
+    --accent: 210 15% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 15% 15%;
+    --input: 210 15% 15%;
+    --ring: 174 100% 50%;
+
+    /* Dark mode logo colors - Enhanced */
+    --logo-teal: 174 100% 55%;
+    --logo-blue: 214 100% 65%;
+    --gradient-start: 174 100% 55%;
+    --gradient-end: 214 100% 65%;
+    --neural-blue: 214 100% 65%;
+    --electric-teal: 174 100% 55%;
+    --cyber-blue: 207 95% 68%;
+    --ai-accent: 184 100% 52%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 268 100% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 268 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Fix for mobile viewport and scrolling */
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family:
+      "Poppins",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Roboto",
+      "Helvetica Neue",
+      system-ui,
+      sans-serif;
+    font-size: 16px; /* Builder.io standard */
+    line-height: 1.5; /* Better readability */
+    font-weight: 400;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+    /* Ensure body can scroll on mobile */
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    letter-spacing: -0.01em; /* Subtle letter spacing like Builder.io */
+  }
+
+  /* Fix for mobile browsers address bar behavior */
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh; /* Use dynamic viewport height when supported */
+    position: relative;
+  }
+
+  /* Responsive header optimizations for Full HD (1920x1080) and down */
+  @media (min-width: 1920px) {
+    .header-logo {
+      height: 6rem !important; /* 96px */
+      width: auto !important;
+      max-width: 15rem !important; /* 240px - close to the 250px requirement */
+    }
+
+    .header-text {
+      font-size: 2.25rem !important; /* 36px */
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1919px) {
+    .header-logo {
+      height: 4rem !important; /* 64px */
+      width: auto !important;
+      max-width: 12rem !important; /* 192px */
+    }
+
+    .header-text {
+      font-size: 1.875rem !important; /* 30px */
+    }
+  }
+
+  /* Ensure header container scales properly */
+  .header-container {
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+
+  /* Logo responsive behavior */
+  .responsive-logo {
+    transition: opacity 0.15s ease;
+    object-fit: contain;
+    will-change: opacity;
+  }
+
+  /* Mobile-first responsive dashboard improvements */
+  @media (max-width: 640px) {
+    /* Improve touch targets on mobile */
+    .mobile-touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Better scrolling on mobile */
+    .mobile-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .mobile-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Ensure content doesn't overflow horizontally */
+  .dashboard-container {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Mobile scroll utilities */
+  .mobile-scroll-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .mobile-scroll-safe {
+      padding-bottom: calc(env(safe-area-inset-bottom, 1rem) + 3rem);
+      margin-bottom: 3rem;
+    }
+  }
+
+  /* Ensure touch scrolling works properly on iOS */
+  .touch-scroll {
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+
+  /* Builder.io-inspired typography scale */
+  .text-xs {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .text-sm {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .text-base {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .text-lg {
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .text-xl {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .text-2xl {
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .text-3xl {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .text-4xl {
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  .text-5xl {
+    font-size: 48px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .text-6xl {
+    font-size: 60px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .text-7xl {
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  /* Builder.io-inspired spacing scale - reduces empty spaces */
+  .space-y-tight > * + * {
+    margin-top: 0.5rem;
+  }
+  .space-y-snug > * + * {
+    margin-top: 0.75rem;
+  }
+  .space-y-normal > * + * {
+    margin-top: 1rem;
+  }
+  .space-y-relaxed > * + * {
+    margin-top: 1.5rem;
+  }
+  .space-y-loose > * + * {
+    margin-top: 2rem;
+  }
+
+  /* Section spacing - consistent across pages */
+  .section-tight {
+    padding: 2rem 0;
+  }
+  .section-normal {
+    padding: 3rem 0;
+  }
+  .section-relaxed {
+    padding: 4rem 0;
+  }
+  .section-loose {
+    padding: 6rem 0;
+  }
+
+  @media (min-width: 768px) {
+    .section-tight {
+      padding: 3rem 0;
+    }
+    .section-normal {
+      padding: 4rem 0;
+    }
+    .section-relaxed {
+      padding: 6rem 0;
+    }
+    .section-loose {
+      padding: 8rem 0;
+    }
+  }
+
+  /* Content spacing utilities */
+  .content-spacing > * + * {
+    margin-top: 1rem;
+  }
+  .content-spacing-tight > * + * {
+    margin-top: 0.75rem;
+  }
+  .content-spacing-loose > * + * {
+    margin-top: 1.5rem;
+  }
+
+  /* Typography hierarchy utilities */
+  .heading-primary {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .heading-secondary {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .heading-tertiary {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .body-large {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .body-normal {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .body-small {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 768px) {
+    .heading-primary {
+      font-size: 3rem;
+    }
+    .heading-secondary {
+      font-size: 2.25rem;
+    }
+    .heading-tertiary {
+      font-size: 1.875rem;
+    }
+    .body-large {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .heading-primary {
+      font-size: 3.75rem;
+    }
+    .heading-secondary {
+      font-size: 2.75rem;
+    }
+    .heading-tertiary {
+      font-size: 2rem;
+    }
+  }
+
+  /* Clean heading hierarchy with Poppins and consistent sizing */
+  h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.3;
+  }
+  h4 {
+    font-size: 20px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.4;
+  }
+  h5 {
+    font-size: 18px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.4;
+  }
+  h6 {
+    font-size: 16px;
+    font-weight: 600;
+    color: hsl(220 39% 8%);
+    font-family: "Poppins", "Inter", sans-serif;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 16px;
+    color: hsl(220 20% 25%);
+    line-height: 1.5;
+    font-family: "Inter", "Poppins", sans-serif;
+  }
+
+  /* Button and navigation consistent sizing */
+  button {
+    font-size: 14px;
+    font-family: "Poppins", "Inter", sans-serif;
+    font-weight: 500;
+  }
+
+  /* Navigation text */
+  nav {
+    font-size: 14px;
+    font-family: "Poppins", "Inter", sans-serif;
+  }
+
+  /* Input and form elements */
+  input,
+  textarea,
+  select {
+    font-size: 14px;
+    font-family: "Inter", "Poppins", sans-serif;
+  }
+
+  /* Card and component text */
+  .card {
+    font-family: "Inter", "Poppins", sans-serif;
+  }
+
+  /* Smaller text elements */
+  .text-xs,
+  .text-sm {
+    font-family: "Inter", "Poppins", sans-serif;
+  }
+
+  /* Large display text */
+  .text-4xl,
+  .text-5xl,
+  .text-6xl,
+  .text-7xl {
+    font-family: "Poppins", "Inter", sans-serif;
+  }
+
+  /* Make muted text even more readable */
+  .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Performance optimizations */
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Enable hardware acceleration for transforms */
+  .hw-accel {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Optimize transitions to use GPU acceleration */
+  button,
+  a,
+  [role="button"] {
+    transform: translateZ(0);
+    will-change: opacity, background-color;
+  }
+
+  /* Reduce paint operations */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    backface-visibility: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  /* Gradient text utilities */
+  .gradient-text {
+    @apply bg-gradient-to-r from-gradient-start to-gradient-end bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(
+          45deg,
+          hsl(var(--gradient-start)),
+          hsl(var(--gradient-end))
+        )
+        border-box;
+    border: 2px solid transparent;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+
+  /* Pause marquee animation on mobile for better performance */
+  @media (max-width: 1024px) {
+    .animate-marquee {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-features {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes marquee-mobile {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% + 100vw));
+    }
+  }
+
+  .animate-marquee-features {
+    animation: marquee-features 15s linear infinite;
+  }
+
+  /* Mobile marquee animation - slower and touch-friendly */
+  .animate-marquee-mobile {
+    animation: marquee-mobile 25s linear infinite;
+  }
+
+  /* Pause mobile marquee on touch/hover for better UX */
+  .animate-marquee-mobile:hover {
+    animation-play-state: paused;
+  }
+
+  /* Ensure mobile marquee respects reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee-mobile {
+      animation-play-state: paused;
+    }
+  }
+}
